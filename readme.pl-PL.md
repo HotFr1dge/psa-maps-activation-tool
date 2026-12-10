@@ -13,7 +13,7 @@ Obsługiwane systemy nawigacji i położenie pliku `CCT.DAT.inf` na nośniku z a
 | SMEG+    | `SMEG_PLUS_UPG\DATA\CCT.DAT.inf` |
 | SMEG IV2 | `SMEG_IV2_UPG\DATA\CCT.DAT.inf`  |
 
-**Demo online:** [hotfr1dge.github.io/psa-maps-activation-tool](https://hotfr1dge.github.io/psa-maps-activation-tool/) (działa w przeglądarce, nic nie jest wysyłane) · także na [hotfr1dge.pl/generator](https://hotfr1dge.pl/generator/)
+**Demo online:** [hotfr1dge.github.io/psa-maps-activation-tool](https://hotfr1dge.github.io/psa-maps-activation-tool/) (działa w przeglądarce, nic nie jest wysyłane)
 
 ## Wymagania
 

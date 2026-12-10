@@ -13,7 +13,7 @@ Supported navigation systems, and where to find the `CCT.DAT.inf` file on the up
 | SMEG+    | `SMEG_PLUS_UPG\DATA\CCT.DAT.inf` |
 | SMEG IV2 | `SMEG_IV2_UPG\DATA\CCT.DAT.inf`  |
 
-**Live demo:** [hotfr1dge.github.io/psa-maps-activation-tool](https://hotfr1dge.github.io/psa-maps-activation-tool/) (runs in your browser, nothing is uploaded) · also at [hotfr1dge.pl/generator](https://hotfr1dge.pl/generator/)
+**Live demo:** [hotfr1dge.github.io/psa-maps-activation-tool](https://hotfr1dge.github.io/psa-maps-activation-tool/) (runs in your browser, nothing is uploaded)
 
 ## Requirements
 
