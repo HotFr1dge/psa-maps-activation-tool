@@ -13,7 +13,7 @@ Supported navigation systems, and where to find the `CCT.DAT.inf` file on the up
 | SMEG+    | `SMEG_PLUS_UPG\DATA\CCT.DAT.inf` |
 | SMEG IV2 | `SMEG_IV2_UPG\DATA\CCT.DAT.inf`  |
 
-**Live demo:** [hotfr1dge.pl/generator](https://hotfr1dge.pl/generator/)
+**Live demo:** [hotfr1dge.github.io/psa-maps-activation-tool](https://hotfr1dge.github.io/psa-maps-activation-tool/) (runs in your browser, nothing is uploaded) · also at [hotfr1dge.pl/generator](https://hotfr1dge.pl/generator/)
 
 ## Requirements
 
@@ -113,6 +113,7 @@ npm test           # tests (node:test)
 npm run check      # typecheck, lint, format check and tests
 npm run build      # compile to dist/
 npm start -- --vin VF3ABCDEF12345678 --file examples/CCT.DAT.inf
+npm run build:demo # build the browser demo (demo/) into site/
 ```
 
 The tests run the TypeScript sources directly, which needs Node.js 22.18 or newer. A sample `CCT.DAT.inf` is in [`examples/`](examples/).

@@ -50,8 +50,9 @@
 		"node": ">=22"
 	},
 	"scripts": {
+		"build:demo": "node scripts/build-demo.js",
 		"build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsc --noEmit && tsc --noEmit -p demo",
 		"lint": "eslint .",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
@@ -66,6 +67,7 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@types/node": "^22.20.7",
+		"esbuild": "^0.28.2",
 		"eslint": "^10.16.0",
 		"eslint-config-prettier": "^10.2.0",
 		"globals": "^17.15.0",

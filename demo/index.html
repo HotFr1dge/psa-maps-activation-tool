@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>PSA maps activation key generator</title>
+		<meta
+			name="description"
+			content="Activation key generator for map updates in Citroën, Peugeot and DS navigation systems (RT6, SMEG, SMEG+, SMEG IV2). Runs entirely in your browser."
+		/>
+		<link rel="stylesheet" href="style.css" />
+		<script type="module" src="main.js"></script>
+	</head>
+	<body>
+		<main>
+			<header>
+				<h1 data-i18n="title">Map update activation key</h1>
+				<nav class="lang" aria-label="Language">
+					<button type="button" data-lang="pl">PL</button>
+					<button type="button" data-lang="en">EN</button>
+				</nav>
+			</header>
+			<p class="lead" data-i18n="lead">
+				For Citroën, Peugeot and DS navigation systems: RT6, SMEG, SMEG+ and SMEG IV2.
+			</p>
+
+			<form id="form" novalidate>
+				<div class="field">
+					<label for="vin" data-i18n="vinLabel">VIN</label>
+					<input
+						id="vin"
+						name="vin"
+						autocomplete="off"
+						autocapitalize="characters"
+						spellcheck="false"
+						maxlength="17"
+						placeholder="VF3ABCDEF12345678"
+						aria-describedby="vin-hint"
+					/>
+					<p id="vin-hint" class="hint" data-i18n="vinHint">
+						17 characters, from the registration certificate (field E).
+					</p>
+				</div>
+
+				<div class="field">
+					<span class="label" data-i18n="fileLabel">CCT.DAT.inf file</span>
+					<label id="drop" class="drop" for="file">
+						<input id="file" type="file" accept=".inf" />
+						<span id="file-name" data-i18n="fileDrop">Choose or drop the file here</span>
+					</label>
+					<details>
+						<summary data-i18n="whereSummary">Where do I find it?</summary>
+						<table>
+							<tbody>
+								<tr>
+									<th>RT6</th>
+									<td><code>\CCT.DAT.inf</code></td>
+								</tr>
+								<tr>
+									<th>SMEG</th>
+									<td><code>SMEG_UPG\DATA\CCT.DAT.inf</code></td>
+								</tr>
+								<tr>
+									<th>SMEG+</th>
+									<td><code>SMEG_PLUS_UPG\DATA\CCT.DAT.inf</code></td>
+								</tr>
+								<tr>
+									<th>SMEG IV2</th>
+									<td><code>SMEG_IV2_UPG\DATA\CCT.DAT.inf</code></td>
+								</tr>
+							</tbody>
+						</table>
+					</details>
+				</div>
+
+				<div class="field">
+					<label for="code" data-i18n="codeLabel">Map code</label>
+					<input
+						id="code"
+						name="code"
+						autocomplete="off"
+						spellcheck="false"
+						maxlength="8"
+						placeholder="beadefe0"
+						aria-describedby="code-hint"
+					/>
+					<p id="code-hint" class="hint" data-i18n="codeHint">
+						Filled in from the file, or type the first 8 characters of CCT.DAT.inf.
+					</p>
+				</div>
+			</form>
+
+			<section class="result" aria-live="polite">
+				<span class="label" data-i18n="keyLabel">Activation key</span>
+				<div class="key-row">
+					<output id="key" for="vin code">—</output>
+					<button id="copy" type="button" disabled data-i18n="copy">Copy</button>
+				</div>
+				<p id="message" class="hint"></p>
+			</section>
+
+			<footer>
+				<p data-i18n="privacy">
+					Everything runs in your browser: the file and the VIN are not sent anywhere.
+				</p>
+				<p>
+					<a href="https://github.com/HotFr1dge/psa-maps-activation-tool">GitHub</a> ·
+					<a href="https://www.npmjs.com/package/psa-maps-drm-keygen">npm</a> ·
+					<code>npx psa-maps-drm-keygen --vin … --file CCT.DAT.inf</code>
+				</p>
+				<p class="disclaimer" data-i18n="disclaimer">
+					This software is provided "as is". The user is solely responsible for using it in
+					accordance with the law of their jurisdiction.
+				</p>
+			</footer>
+		</main>
+	</body>
+</html>
