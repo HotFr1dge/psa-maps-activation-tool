@@ -1,54 +1,126 @@
 [PL 🇵🇱](https://github.com/HotFr1dge/psa-maps-activation-tool/blob/main/readme.pl-PL.md) · [EN 🇬🇧](https://github.com/HotFr1dge/psa-maps-activation-tool/blob/main/readme.md)
 
-# Activation Key Generator for PSA Group Vehicle Map Updates
+# psa-maps-drm-keygen
 
-This script is used to generate an activation key for a specific map update file _(CCT.DAT.inf)_ and VIN number. Generated keys are compatible with most navigation systems in PSA group vehicles (Citroen, Peugeot, DS Automobile) including:
+Activation key generator for map updates in PSA Group vehicles (Citroën, Peugeot, DS Automobiles). Works as a command-line tool and as a TypeScript/JavaScript library, in Node.js and in browsers.
 
--   RT6 - CCT.DAT.inf file from the main directory `\`
--   SMEG - CCT.DAT.inf file from `SMEG_UPG\DATA` folder
--   SMEG+ - CCT.DAT.inf file from `SMEG_PLUS_UPG\DATA` folder
--   SMEG IV2 - CCT.DAT.inf file from `SMEG_IV2_UPG\DATA` folder
+Supported navigation systems, and where to find the `CCT.DAT.inf` file on the update medium:
 
-The activation key is calculated using the Twofish algorithm and is based on the contents of the `CCT.DAT.inf` file and the VIN number. The file is read and its content is used as input data to the Twofish algorithm, along with the VIN number and a constant initialization vector. The encrypted data obtained is then used to generate the activation key, which is returned as a string.
+| System   | File                             |
+| -------- | -------------------------------- |
+| RT6      | `\CCT.DAT.inf` (root directory)  |
+| SMEG     | `SMEG_UPG\DATA\CCT.DAT.inf`      |
+| SMEG+    | `SMEG_PLUS_UPG\DATA\CCT.DAT.inf` |
+| SMEG IV2 | `SMEG_IV2_UPG\DATA\CCT.DAT.inf`  |
 
-## Live Demo
-The script can be tested [here](https://hotfr1dge.pl/generator/).
-
-## `generate` function
-```js
-import generator from './generator.js';
-
-generator(filePath: string, vinNumber: string) => Promise<string>
-```
-
--   `filePath` - path to the file (`CCT.DAT.inf`).
--   `vinNumber` - VIN number to generate the key for.
-
-Returns: a Promise object containing the generated activation key as a string. If the VIN number is too short or an error occurs while reading the file, an error is returned.
-
-There is a sample `CCT.DAT.inf` file in the repository.
+**Live demo:** [hotfr1dge.pl/generator](https://hotfr1dge.pl/generator/)
 
 ## Requirements
 
--   node.js v12 or higher
--   npm v6 or higher
+Node.js 22 or newer.
 
-## Installation
+## Command line
 
-To install dependencies, run the command: `npm install`
+Without installing:
 
-## Usage
+```sh
+npx psa-maps-drm-keygen --vin VF3ABCDEF12345678 --file ./CCT.DAT.inf
+# DD5HTDYUL55YANH8
+```
 
-To generate an activation key:
-  1. Edit the contents of the index.js file according to example below:
-  ```js
-  Keygen('/path/to/CCT.DAT.inf', 'EXAMPLE_VIN_NUMBER');
-  ```
-  2. Run the scripts with the command: `node index.js`
-  3. The generated activation key will be displayed in the console.
+Or install globally with `npm install -g psa-maps-drm-keygen`.
 
-![Screenshoot](https://github.com/HotFr1dge/psa-maps-activation-tool/blob/main/screenshoot.png?raw=true)
+```text
+Usage: psa-maps-drm-keygen --vin <VIN> (--file <path> | --code <map code>) [--json]
 
-This is an implementation of original Java key generator in JavaScript. Original Java generator: [generator_java-RT6.rar](https://www63.zippyshare.com/v/gVitj91m/file.html)
+  -v, --vin <VIN>      Vehicle Identification Number (17 characters)
+  -f, --file <path>    Path to the CCT.DAT.inf file of the map update
+  -c, --code <code>    Map code (first 8 characters of CCT.DAT.inf), instead of --file
+      --json           Print the result as JSON
+  -h, --help           Show this help
+  -V, --version        Show the version
+```
+
+Only the key is printed to standard output, so it can be piped or captured. Exit codes: `0` success, `1` invalid VIN, map code or unreadable file, `2` invalid arguments.
+
+## Library
+
+```sh
+npm install psa-maps-drm-keygen
+```
+
+### Node.js: from a file
+
+```ts
+import { generateKeyFromFile } from 'psa-maps-drm-keygen/node';
+
+const key = await generateKeyFromFile('SMEG_PLUS_UPG/DATA/CCT.DAT.inf', 'VF3ABCDEF12345678');
+```
+
+### Anywhere (Node.js, browsers): from the file contents
+
+```ts
+import { generateKey, readMapCode } from 'psa-maps-drm-keygen';
+
+// e.g. from <input type="file">: new Uint8Array(await file.arrayBuffer())
+const mapCode = readMapCode(fileContents); // 'beadefe0'
+const key = generateKey({ vin: 'VF3ABCDEF12345678', mapCode }); // 'DD5HTDYUL55YANH8'
+```
+
+### API
+
+| Export                                        | Description                                                                                           |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `generateKey({ vin, mapCode }): string`       | Generates the 16-character activation key.                                                            |
+| `readMapCode(contents): string`               | Extracts the map code from the contents of `CCT.DAT.inf` (`Uint8Array`, `ArrayBuffer` or string).     |
+| `normalizeVin(vin): string`                   | Trims and uppercases a VIN; throws if it is invalid.                                                  |
+| `isValidVin(vin): boolean`                    | Checks a VIN without throwing.                                                                        |
+| `KeygenError`                                 | Error thrown for invalid input; its `code` is `INVALID_VIN`, `INVALID_MAP_CODE` or `FILE_READ_ERROR`. |
+| `VIN_LENGTH`, `MAP_CODE_LENGTH`, `KEY_LENGTH` | `17`, `8`, `16`.                                                                                      |
+
+Only from `psa-maps-drm-keygen/node`:
+
+| Export                                                | Description                                             |
+| ----------------------------------------------------- | ------------------------------------------------------- |
+| `generateKeyFromFile(filePath, vin): Promise<string>` | Reads the map code from the file and generates the key. |
+| `readMapCodeFromFile(filePath): Promise<string>`      | Reads the map code from the file.                       |
+
+A VIN must have 17 characters: letters `A-Z` except `I`, `O`, `Q`, and digits. Lowercase letters and surrounding whitespace are accepted.
+
+```ts
+import { generateKey, KeygenError } from 'psa-maps-drm-keygen';
+
+try {
+	generateKey({ vin: 'TOO-SHORT', mapCode: 'beadefe0' });
+} catch (error) {
+	if (error instanceof KeygenError && error.code === 'INVALID_VIN') {
+		// ask the user to correct the VIN
+	}
+}
+```
+
+## How it works
+
+The key depends on two inputs: the **map code**, i.e. the first 8 bytes of `CCT.DAT.inf` (e.g. `beadefe0`), and the **last 9 characters of the VIN**. They are combined into a 32-byte message, which is compressed with the Twofish cipher (two Davies–Meyer rounds from a fixed initial value). The resulting 16 bytes are mapped onto a 32-character alphabet.
+
+This is a TypeScript port of the original key generator written in Java.
+
+## Development
+
+```sh
+npm install
+npm test           # tests (node:test)
+npm run check      # typecheck, lint, format check and tests
+npm run build      # compile to dist/
+npm start -- --vin VF3ABCDEF12345678 --file examples/CCT.DAT.inf
+```
+
+The tests run the TypeScript sources directly, which needs Node.js 22.18 or newer. A sample `CCT.DAT.inf` is in [`examples/`](examples/).
+
+## Disclaimer
 
 **This software is provided "as is" and the author of this software cannot be held responsible for any illegal use of the software. It is the responsibility of the user to use the software in accordance with the laws of their jurisdiction. The user is solely responsible for any consequences that may arise from the use of this software. By using this software, the user agrees to these terms.**
+
+## License
+
+[MIT](LICENSE)

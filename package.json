@@ -1,18 +1,76 @@
 {
-  "name": "psa-maps-drm-keygen",
-  "version": "1.0.0",
-  "description": "Generator of activation key for maps update in PSA vehicles. Works with the most navigation systems available in PSA vehicles.",
-  "main": "index.js",
-  "type": "module",
-  "scripts": {
-    "start": "node index.js"
-  },
-  "author": "HotFr1dge",
-  "license": "MIT",
-  "dependencies": {
-    "eslint": "^8.31.0",
-    "fs": "^0.0.1-security",
-    "path": "^0.12.7",
-    "twofish": "^1.0.1"
-  }
+	"name": "psa-maps-drm-keygen",
+	"version": "2.0.0",
+	"description": "Activation key generator for map updates in PSA Group vehicles (Citroën, Peugeot, DS): RT6, SMEG, SMEG+ and SMEG IV2. Library and CLI.",
+	"keywords": [
+		"psa",
+		"citroen",
+		"peugeot",
+		"ds",
+		"rt6",
+		"smeg",
+		"navigation",
+		"map-update",
+		"activation-key",
+		"keygen",
+		"cli"
+	],
+	"homepage": "https://github.com/HotFr1dge/psa-maps-activation-tool#readme",
+	"bugs": {
+		"url": "https://github.com/HotFr1dge/psa-maps-activation-tool/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/HotFr1dge/psa-maps-activation-tool.git"
+	},
+	"license": "MIT",
+	"author": "HotFr1dge",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./node": {
+			"types": "./dist/node.d.ts",
+			"default": "./dist/node.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"bin": {
+		"psa-maps-drm-keygen": "./dist/cli.js"
+	},
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"lint": "eslint .",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"test": "node --test \"test/**/*.test.ts\"",
+		"check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+		"prepublishOnly": "npm run check && npm run build",
+		"start": "node src/cli.ts"
+	},
+	"dependencies": {
+		"twofish": "^1.0.1"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^22.20.7",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.2.0",
+		"globals": "^17.15.0",
+		"prettier": "^3.10.2",
+		"typescript": "~6.0.3",
+		"typescript-eslint": "^8.75.0"
+	}
 }
