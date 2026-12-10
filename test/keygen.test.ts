@@ -14,6 +14,7 @@ import {
 
 const SAMPLE_FILE = new URL('../examples/CCT.DAT.inf', import.meta.url);
 const SAMPLE_MAP_CODE = 'beadefe0';
+const REFERENCE_FILE = new URL('fixtures/reference-keys.txt', import.meta.url);
 
 /** Keys produced by the original implementation (v1.0.0) for `beadefe0`. */
 const REFERENCE_KEYS: Record<string, string> = {
@@ -40,6 +41,17 @@ describe('generateKey', () => {
 			generateKey({ vin: 'VF3ABCDEF12345678', mapCode: 'a1b2c3d4' }),
 			'SL1AJYD76VUTB0MK',
 		);
+	});
+
+	it('matches the original Java generator (generator.jar) on 500 random inputs', async () => {
+		// Each line: <map code, 8 chars> <VIN> <key from the original Java generator>
+		const lines = (await readFile(REFERENCE_FILE, 'latin1')).trimEnd().split('\n');
+		assert.equal(lines.length, 500);
+		for (const line of lines) {
+			const mapCode = line.slice(0, 8);
+			const [vin, key] = line.slice(9).split(' ');
+			assert.equal(generateKey({ vin: vin ?? '', mapCode }), key, line);
+		}
 	});
 
 	it('uses only the last 9 characters of the VIN', () => {
